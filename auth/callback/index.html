@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abrir Hispanos ALG</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f7efe3;
+        --surface: #fffaf2;
+        --cream: #fbf4e8;
+        --ink: #3b2723;
+        --muted: #6f6258;
+        --burgundy: #7e2f37;
+        --burgundy-dark: #64232b;
+        --sage: #6d7c63;
+        --brass: #c39b55;
+        --border: #e6d8c8;
+        --shadow: rgba(59, 39, 35, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        align-items: center;
+        background:
+          linear-gradient(180deg, rgba(109, 124, 99, 0.08), rgba(247, 239, 227, 0) 38%),
+          var(--background);
+        color: var(--ink);
+        display: flex;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        justify-content: center;
+        line-height: 1.5;
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      main {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        box-shadow: 0 18px 48px var(--shadow);
+        max-width: 520px;
+        padding: 32px 24px;
+        text-align: center;
+        width: 100%;
+      }
+
+      .kicker {
+        color: var(--sage);
+        font-size: 0.8rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+      }
+
+      .accent {
+        background: var(--brass);
+        border-radius: 999px;
+        height: 4px;
+        margin: 0 auto 22px;
+        width: 56px;
+      }
+
+      h1 {
+        color: var(--burgundy);
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        line-height: 1.05;
+        margin: 0 0 18px;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 1.08rem;
+        font-weight: 650;
+        margin: 0 auto 18px;
+        max-width: 34rem;
+      }
+
+      .english {
+        color: var(--ink);
+        font-size: 0.98rem;
+        font-weight: 600;
+      }
+
+      .button {
+        align-items: center;
+        background: var(--burgundy);
+        border: 0;
+        border-radius: 18px;
+        color: var(--cream);
+        cursor: pointer;
+        display: inline-flex;
+        font-size: 1.1rem;
+        font-weight: 900;
+        justify-content: center;
+        margin: 10px 0 22px;
+        min-height: 58px;
+        padding: 0 28px;
+        width: min(100%, 320px);
+      }
+
+      .button:focus-visible {
+        outline: 4px solid rgba(195, 155, 85, 0.55);
+        outline-offset: 3px;
+      }
+
+      .button:active {
+        background: var(--burgundy-dark);
+        transform: translateY(1px);
+      }
+
+      .note {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-top: 6px;
+        padding: 14px;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Hispanos Calvary</p>
+      <div class="accent" aria-hidden="true"></div>
+
+      <section id="ready-state">
+        <h1>Abrir Hispanos ALG</h1>
+        <p>Tu enlace está listo. Toca el botón para continuar en la aplicación Hispanos ALG.</p>
+        <button class="button" id="open-app-button" type="button">Abrir Hispanos ALG</button>
+        <p class="english">Your sign-in link is ready. Tap the button above to continue in the Hispanos ALG app.</p>
+        <p class="note">
+          Si la aplicación no se abre, confirma que Hispanos ALG esté instalada e inténtalo de nuevo.
+          <br>
+          If the app does not open, make sure Hispanos ALG is installed and try again.
+        </p>
+      </section>
+
+      <section class="hidden" id="missing-link-state">
+        <h1>Enlace incompleto</h1>
+        <p>Este enlace de inicio de sesión está incompleto. Solicita un nuevo correo para continuar.</p>
+        <p class="english">This sign-in link is incomplete. Please request a new sign-in email to continue.</p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var queryString = window.location.search;
+        var readyState = document.getElementById('ready-state');
+        var missingLinkState = document.getElementById('missing-link-state');
+        var openAppButton = document.getElementById('open-app-button');
+
+        if (!queryString) {
+          readyState.classList.add('hidden');
+          missingLinkState.classList.remove('hidden');
+          return;
+        }
+
+        openAppButton.addEventListener('click', function () {
+          window.location.href = 'hispanoscalvary://auth/callback' + queryString;
+        });
+      })();
+    </script>
+  </body>
+</html>

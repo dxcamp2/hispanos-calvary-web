@@ -161,20 +161,29 @@
 
     <script>
       (function () {
-        var queryString = window.location.search;
-        var readyState = document.getElementById('ready-state');
-        var missingLinkState = document.getElementById('missing-link-state');
-        var openAppButton = document.getElementById('open-app-button');
+        var query = window.location.search;
+        var fragment = window.location.hash;
+        var queryParams = new URLSearchParams(query);
+        var fragmentParams = new URLSearchParams(fragment.slice(1));
+        var ready = document.getElementById('ready-state');
+        var missing = document.getElementById('missing-link-state');
+        var button = document.getElementById('open-app-button');
+        var has = function (name) { return queryParams.has(name) || fragmentParams.has(name); };
+        var hasPayload = has('code') || has('token_hash') || has('error') || has('error_code') ||
+          (has('access_token') && has('refresh_token'));
 
-        if (!queryString) {
-          readyState.classList.add('hidden');
-          missingLinkState.classList.remove('hidden');
+        if (!hasPayload) {
+          ready.classList.add('hidden');
+          missing.classList.remove('hidden');
           return;
         }
 
-        openAppButton.addEventListener('click', function () {
-          window.location.href = 'hispanoscalvary://auth/callback' + queryString;
-        });
+        // Preserve the original encoding and BOTH URL components, without logging them.
+        var appUrl = 'hispanoscalvary://auth/callback' + query + fragment;
+        function openApp() { window.location.replace(appUrl); }
+        button.addEventListener('click', openApp);
+        // One email tap when the browser permits it; retain the button if it blocks this.
+        openApp();
       })();
     </script>
   </body>
